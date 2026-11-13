@@ -1,0 +1,13 @@
+dataset,percent,min_utility,algorithm,ok_runs,runs,statuses,hui,median_total_ms,min_total_ms,max_total_ms,median_peak_heap_mb
+chess_utility_spmf.txt,27,582298,sum-safe,1,1,OK,1246,112361.843,112361.843,112361.843,359.312
+chess_utility_spmf.txt,27,582298,ulb-miner,1,1,OK,1246,1309.716,1309.716,1309.716,31.373
+chess_utility_spmf.txt,28,603865,sum-safe,1,1,OK,493,83490.250,83490.250,83490.250,350.740
+chess_utility_spmf.txt,28,603865,ulb-miner,1,1,OK,493,898.150,898.150,898.150,30.971
+chess_utility_spmf.txt,29,625432,ulb-miner,1,1,OK,176,629.536,629.536,629.536,30.350
+chess_utility_spmf.txt,29,625432,sum-safe,1,1,OK,176,67943.708,67943.708,67943.708,348.038
+chess_utility_spmf.txt,30,646998,sum-safe,1,1,OK,68,47660.194,47660.194,47660.194,343.317
+chess_utility_spmf.txt,30,646998,ulb-miner,1,1,OK,68,442.927,442.927,442.927,30.264
+chess_utility_spmf.txt,31,668565,sum-safe,1,1,OK,12,36922.097,36922.097,36922.097,347.497
+chess_utility_spmf.txt,31,668565,ulb-miner,1,1,OK,12,324.994,324.994,324.994,29.802
+chess_utility_spmf.txt,32,690131,ulb-miner,1,1,OK,0,248.000,248.000,248.000,28.911
+chess_utility_spmf.txt,32,690131,sum-safe,1,1,OK,0,26769.468,26769.468,26769.468,339.013

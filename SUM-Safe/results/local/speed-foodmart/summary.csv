@@ -1,0 +1,11 @@
+dataset,percent,min_utility,algorithm,ok_runs,runs,statuses,hui,median_total_ms,min_total_ms,max_total_ms,median_peak_heap_mb
+foodmart.txt,0.01,1202,sum-safe,1,1,OK,209387,3459.048,3459.048,3459.048,317.411
+foodmart.txt,0.01,1202,ulb-miner,1,1,OK,209387,185.422,185.422,185.422,40.027
+foodmart.txt,0.02,2403,sum-safe,1,1,OK,124589,2815.231,2815.231,2815.231,317.621
+foodmart.txt,0.02,2403,ulb-miner,1,1,OK,124589,169.016,169.016,169.016,25.329
+foodmart.txt,0.03,3604,ulb-miner,1,1,OK,54900,208.377,208.377,208.377,11.174
+foodmart.txt,0.03,3604,sum-safe,1,1,OK,54900,1677.312,1677.312,1677.312,317.521
+foodmart.txt,0.04,4805,sum-safe,1,1,OK,20751,831.585,831.585,831.585,314.161
+foodmart.txt,0.04,4805,ulb-miner,1,1,OK,20751,161.991,161.991,161.991,8.146
+foodmart.txt,0.05,6006,sum-safe,1,1,OK,6266,493.483,493.483,493.483,316.404
+foodmart.txt,0.05,6006,ulb-miner,1,1,OK,6266,109.044,109.044,109.044,8.071

@@ -1,0 +1,11 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+foodmart.txt,4141,12011023,0.01,1202,sum-safe,1,OK,0,209387,c14d0fb66950c4e6,true,3459.048,3459.048,317.411,1
+foodmart.txt,4141,12011023,0.01,1202,ulb-miner,1,OK,0,209387,c14d0fb66950c4e6,true,185.422,185.422,40.027,1
+foodmart.txt,4141,12011023,0.02,2403,sum-safe,1,OK,0,124589,3d718395b5a90867,true,2815.231,2815.231,317.621,1
+foodmart.txt,4141,12011023,0.02,2403,ulb-miner,1,OK,0,124589,3d718395b5a90867,true,169.016,169.016,25.329,1
+foodmart.txt,4141,12011023,0.03,3604,ulb-miner,1,OK,0,54900,8556c4a37c580103,true,208.377,208.377,11.174,1
+foodmart.txt,4141,12011023,0.03,3604,sum-safe,1,OK,0,54900,8556c4a37c580103,true,1677.312,1677.312,317.521,1
+foodmart.txt,4141,12011023,0.04,4805,sum-safe,1,OK,0,20751,92bfd4ece88cecf0,true,831.585,831.585,314.161,1
+foodmart.txt,4141,12011023,0.04,4805,ulb-miner,1,OK,0,20751,92bfd4ece88cecf0,true,161.991,161.991,8.146,1
+foodmart.txt,4141,12011023,0.05,6006,sum-safe,1,OK,0,6266,60887b4fce955ee6,true,493.483,493.483,316.404,1
+foodmart.txt,4141,12011023,0.05,6006,ulb-miner,1,OK,0,6266,60887b4fce955ee6,true,109.044,109.044,8.071,1

@@ -1,0 +1,38 @@
+Figs. 16-17: HUI sets per dataset/threshold/task (digest = SHA-256 of sorted itemsets + utilities).
+Within one task all algorithms must return the same digest; DIFFER marks a disagreement.
+AGREE  chess minUtil=1000000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=1000000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=400000 task=active-items-W150 {sum-original=e3b0c44298fc1c14 hui=0}
+DIFFER chess minUtil=500000 task=active-items-W150 {m-sum=461403107ca209b6 hui=24979, sum-original=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=500000 task=all-HUI {ulb-miner=461403107ca209b6 hui=24979}
+DIFFER chess minUtil=600000 task=active-items-W150 {m-sum=a41d14856b693b88 hui=583, sum-original=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=600000 task=all-HUI {ulb-miner=a41d14856b693b88 hui=583}
+AGREE  chess minUtil=700000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=700000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=800000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=800000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=900000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  chess minUtil=900000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=16000000 task=active-items-W150 {sum-original=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=17000000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=17000000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=18000000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=18000000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=19000000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=19000000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=20000000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0}
+AGREE  connect minUtil=20000000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=1000000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=1000000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+DIFFER mushroom minUtil=400000 task=active-items-W150 {m-sum=a9e29b0ee8e7aaf4 hui=3371, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=a9e29b0ee8e7aaf4 hui=3371}
+AGREE  mushroom minUtil=400000 task=all-HUI {ulb-miner=a9e29b0ee8e7aaf4 hui=3371}
+DIFFER mushroom minUtil=500000 task=active-items-W150 {m-sum=5b0fdc1a9198bae2 hui=168, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=5b0fdc1a9198bae2 hui=168}
+AGREE  mushroom minUtil=500000 task=all-HUI {ulb-miner=5b0fdc1a9198bae2 hui=168}
+AGREE  mushroom minUtil=600000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=600000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=700000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=700000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=800000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=800000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=900000 task=active-items-W150 {m-sum=e3b0c44298fc1c14 hui=0, sum-original=e3b0c44298fc1c14 hui=0, sum-safe=e3b0c44298fc1c14 hui=0}
+AGREE  mushroom minUtil=900000 task=all-HUI {ulb-miner=e3b0c44298fc1c14 hui=0}

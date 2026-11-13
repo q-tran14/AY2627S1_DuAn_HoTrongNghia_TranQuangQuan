@@ -1,0 +1,3 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+mushroom_utility_spmf.txt,8124,3413720,10,341372,sum-safe,1,OK,0,880,25d87a816dd8be41,false,2045.538,2045.538,338.927,1
+mushroom_utility_spmf.txt,8124,3413720,10,341372,m-sum,1,OK,0,880,25d87a816dd8be41,false,416.311,416.311,106.642,1

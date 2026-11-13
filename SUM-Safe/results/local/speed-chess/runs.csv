@@ -1,0 +1,13 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+chess_utility_spmf.txt,3196,2156659,27,582298,sum-safe,1,OK,0,1246,6fbf3d1b693a2636,true,112361.843,112361.843,359.312,1
+chess_utility_spmf.txt,3196,2156659,27,582298,ulb-miner,1,OK,0,1246,6fbf3d1b693a2636,true,1309.716,1309.716,31.373,1
+chess_utility_spmf.txt,3196,2156659,28,603865,sum-safe,1,OK,0,493,487b3f8218b5775c,true,83490.250,83490.250,350.740,1
+chess_utility_spmf.txt,3196,2156659,28,603865,ulb-miner,1,OK,0,493,487b3f8218b5775c,true,898.150,898.150,30.971,1
+chess_utility_spmf.txt,3196,2156659,29,625432,ulb-miner,1,OK,0,176,268b40bde4e5d9ec,true,629.536,629.536,30.350,1
+chess_utility_spmf.txt,3196,2156659,29,625432,sum-safe,1,OK,0,176,268b40bde4e5d9ec,true,67943.708,67943.708,348.038,1
+chess_utility_spmf.txt,3196,2156659,30,646998,sum-safe,1,OK,0,68,c808e4a3accf97a9,true,47660.194,47660.194,343.317,1
+chess_utility_spmf.txt,3196,2156659,30,646998,ulb-miner,1,OK,0,68,c808e4a3accf97a9,true,442.927,442.927,30.264,1
+chess_utility_spmf.txt,3196,2156659,31,668565,sum-safe,1,OK,0,12,2016bf00b0e34420,true,36922.097,36922.097,347.497,1
+chess_utility_spmf.txt,3196,2156659,31,668565,ulb-miner,1,OK,0,12,2016bf00b0e34420,true,324.994,324.994,29.802,1
+chess_utility_spmf.txt,3196,2156659,32,690131,ulb-miner,1,OK,0,0,e3b0c44298fc1c14,true,248.000,248.000,28.911,1
+chess_utility_spmf.txt,3196,2156659,32,690131,sum-safe,1,OK,0,0,e3b0c44298fc1c14,true,26769.468,26769.468,339.013,1

@@ -1,0 +1,11 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+mushroom_utility_spmf.txt,8124,3413720,6,204824,sum-safe,1,OK,0,83843,7d60e4dd2bece2f7,true,32641.411,32641.411,351.381,1
+mushroom_utility_spmf.txt,8124,3413720,6,204824,ulb-miner,1,OK,0,83843,7d60e4dd2bece2f7,true,3012.041,3012.041,72.499,1
+mushroom_utility_spmf.txt,8124,3413720,8,273098,sum-safe,1,OK,0,22919,384539ce08e138cc,true,15285.132,15285.132,349.944,1
+mushroom_utility_spmf.txt,8124,3413720,8,273098,ulb-miner,1,OK,0,22919,384539ce08e138cc,true,1222.738,1222.738,59.623,1
+mushroom_utility_spmf.txt,8124,3413720,10,341372,ulb-miner,1,OK,0,9594,7c61a0227fffb6be,true,741.138,741.138,56.032,1
+mushroom_utility_spmf.txt,8124,3413720,10,341372,sum-safe,1,OK,0,9594,7c61a0227fffb6be,true,7257.580,7257.580,359.524,1
+mushroom_utility_spmf.txt,8124,3413720,12,409647,sum-safe,1,OK,0,2726,580be5bd632f1702,true,5214.530,5214.530,349.964,1
+mushroom_utility_spmf.txt,8124,3413720,12,409647,ulb-miner,1,OK,0,2726,580be5bd632f1702,true,446.227,446.227,54.196,1
+mushroom_utility_spmf.txt,8124,3413720,14,477921,sum-safe,1,OK,0,415,49a64d5d2b495a7b,true,2973.840,2973.840,351.950,1
+mushroom_utility_spmf.txt,8124,3413720,14,477921,ulb-miner,1,OK,0,415,49a64d5d2b495a7b,true,218.016,218.016,53.221,1

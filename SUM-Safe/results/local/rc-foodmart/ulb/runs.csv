@@ -1,0 +1,2 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+foodmart.txt,4141,12011023,0.02,2403,ulb-miner,1,OK,0,124589,3d718395b5a90867,true,172.438,172.438,25.252,1

@@ -1,0 +1,3 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+foodmart.txt,4141,12011023,0.02,2403,sum-safe,1,OK,0,150,2dd48089b934a0b8,false,54.084,54.084,8.830,1
+foodmart.txt,4141,12011023,0.02,2403,m-sum,1,OK,0,150,2dd48089b934a0b8,false,95.406,95.406,7.808,1

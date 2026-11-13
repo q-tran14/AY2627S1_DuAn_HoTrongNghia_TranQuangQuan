@@ -1,0 +1,12 @@
+date=2026-11-12T18:25:58.411521600+07:00[Asia/Saigon]
+java=25.0.4.1 Oracle Corporation
+os=Windows 11 10.0
+processors=16
+parts=[threshold, window]
+settings=Settings[timeout=30, xmx=4g, window=150, updates=5, minsupp=0.1, k=100, fhmdsWindow=2]
+dataset accidents: file=C:\claude test\Midterm\SUM-Safe\results\local\paper-30s\data\accidents_36400.txt transactions=36400 fig16_thresholds=[500000, 600000, 700000, 800000, 900000, 1000000] fixed_min_util=1000000
+dataset chess: file=C:\claude test\Midterm\SUM-Safe\datasets\chess_utility_spmf.txt transactions=3196 fig16_thresholds=[400000, 500000, 600000, 700000, 800000, 900000, 1000000] fixed_min_util=700000
+dataset connect: file=C:\claude test\Midterm\SUM-Safe\datasets\connect_utility_spmf.txt transactions=67557 fig16_thresholds=[16000000, 17000000, 18000000, 19000000, 20000000] fixed_min_util=18000000
+dataset mushroom: file=C:\claude test\Midterm\SUM-Safe\datasets\mushroom_utility_spmf.txt transactions=8124 fig16_thresholds=[400000, 500000, 600000, 700000, 800000, 900000, 1000000] fixed_min_util=500000
+deadline: each update/point is stopped after timeout seconds (watchdog inside the child JVM)
+memory: sampled peak used heap per update (tools.PeakHeapSampler); time: wall clock of the update
