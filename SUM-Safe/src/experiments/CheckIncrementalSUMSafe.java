@@ -1,5 +1,6 @@
 package experiments;
 
+import algorithms.imhui.AlgoIMHUI;
 import algorithms.sum.AlgoSUMSafe;
 import java.nio.file.*;
 import java.util.*;
@@ -8,6 +9,8 @@ import java.util.*;
 public final class CheckIncrementalSUMSafe {
     private static final Path ROOT = Path.of("results/local/incremental-checks");
     private static long snapshots;
+    /** Number of IM-HUI snapshots compared with the oracle. */
+    private static long imhuiSnapshots;
 
     private static long minimum(List<String> lines) {
         Map<Integer, Long> total = new HashMap<>();
@@ -23,6 +26,23 @@ public final class CheckIncrementalSUMSafe {
     }
 
     private static void sequence(List<List<String>> batches, long initial, int window) throws Exception {
+        // IM-HUI (no recency window, fixed threshold): every snapshot must equal the oracle on the
+        // cumulative database; batch files are deleted after append, as for SUM-Safe.
+        AlgoIMHUI imhui = new AlgoIMHUI();
+        imhui.initialize(initial);
+        List<String> cumulative = new ArrayList<>();
+        for (List<String> batch : batches) {
+            Path input = ROOT.resolve("imhui-batch.txt");
+            Files.write(input, batch);
+            imhui.appendBatch(input.toString());
+            Files.delete(input);
+            cumulative.addAll(batch);
+            imhui.mine(ROOT.resolve("imhui.txt").toString());
+            if (!CheckSumCorrectness.oracle(cumulative, initial, Integer.MAX_VALUE)
+                    .equals(CheckSumCorrectness.readOutput(ROOT.resolve("imhui.txt"))))
+                throw new AssertionError("IM-HUI incremental mismatch, input=" + cumulative);
+            imhuiSnapshots++;
+        }
         for (AlgoSUMSafe.ThresholdPolicy policy : AlgoSUMSafe.ThresholdPolicy.values()) {
             for (boolean pruning : new boolean[]{false, true}) {
                 AlgoSUMSafe miner = new AlgoSUMSafe();
@@ -141,6 +161,7 @@ public final class CheckIncrementalSUMSafe {
         }
         failedUpdateChecks();
         String report = "PASS: " + snapshots + " retained-state snapshots across fixed/paper and RU off/on.\n"
+                + "IM-HUI: " + imhuiSnapshots + " incremental snapshots match the oracle (no recency window).\n"
                 + "500 random multi-batch sequences + 4 fixed sequences; seed=20261023.\n"
                 + "Every snapshot matches exhaustive oracle AND cold-start mining at the same threshold.\n"
                 + "Batch input deleted after append; mine succeeds without reopening prior input.\n"

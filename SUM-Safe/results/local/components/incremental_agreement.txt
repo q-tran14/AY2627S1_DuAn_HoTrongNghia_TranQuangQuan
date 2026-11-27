@@ -1,0 +1,5 @@
+All successful runs of one dataset/threshold must return the same HUI set (SHA-256 digest).
+AGREE  chess minUtil=600000 {eihi=[a41d14856b693b88], im-hui=[a41d14856b693b88], sum-safe=[a41d14856b693b88]}
+AGREE  connect minUtil=18000000 {eihi=[e3b0c44298fc1c14], im-hui=[e3b0c44298fc1c14], sum-safe=[e3b0c44298fc1c14]}
+AGREE  foodmart minUtil=2403 {eihi=[3d718395b5a90867], im-hui=[3d718395b5a90867], sum-safe=[3d718395b5a90867]}
+AGREE  mushroom minUtil=400000 {eihi=[a9e29b0ee8e7aaf4], im-hui=[a9e29b0ee8e7aaf4], sum-safe=[a9e29b0ee8e7aaf4]}

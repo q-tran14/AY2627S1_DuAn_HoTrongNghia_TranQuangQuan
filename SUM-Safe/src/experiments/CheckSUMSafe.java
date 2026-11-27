@@ -1,5 +1,6 @@
 package experiments;
 
+import algorithms.imhui.AlgoIMHUI;
 import algorithms.sum.AlgoSUMSafe;
 import java.nio.file.*;
 import java.util.*;
@@ -9,17 +10,52 @@ public class CheckSUMSafe {
     private static final Path ROOT = Path.of("results/local/safe-checks");
     private static final AlgoSUMSafe REUSED = new AlgoSUMSafe();
 
+    /** IM-HUI instance reused across cases (it has no recency window). */
+    private static final AlgoIMHUI IMHUI = new AlgoIMHUI();
+
+    /** Number of SUM-Safe component combinations checked per case. */
+    private static int variants;
+
+    /**
+     * Check one database: every SUM-Safe component combination (item order × search strategy ×
+     * TWU filter × RU pruning) must return exactly the oracle's itemsets and utilities; IM-HUI must
+     * match the oracle without a recency window.
+     *
+     * @param lines     transactions in SPMF format
+     * @param threshold minimum utility
+     * @param window    reinduction window W
+     * @throws Exception if a run fails or disagrees with the oracle
+     */
     private static void check(List<String> lines, long threshold, int window) throws Exception {
         Files.write(ROOT.resolve("input.txt"), lines);
         Map<String, Long> expected = CheckSumCorrectness.oracle(lines, threshold, window);
-        for (boolean pruning : new boolean[]{false, true}) {
-            REUSED.runAlgorithm(ROOT.resolve("input.txt").toString(), ROOT.resolve("output.txt").toString(),
-                    threshold, window, pruning);
-            Map<String, Long> actual = CheckSumCorrectness.readOutput(ROOT.resolve("output.txt"));
-            if (!expected.equals(actual)) throw new AssertionError(
-                    "Case " + cases + " pruning=" + pruning + "\n" + lines + "\nexpected=" + expected + "\nactual=" + actual);
-            if (REUSED.huiCount != actual.size()) throw new AssertionError("HUI count");
-        }
+        variants = 0;
+        for (AlgoSUMSafe.ItemOrder order : AlgoSUMSafe.ItemOrder.values())
+            for (AlgoSUMSafe.SearchStrategy search : AlgoSUMSafe.SearchStrategy.values())
+                for (boolean twu : new boolean[]{false, true})
+                    for (boolean pruning : new boolean[]{false, true}) {
+                        REUSED.setItemOrder(order);
+                        REUSED.setSearchStrategy(search);
+                        REUSED.setTwuFilter(twu);
+                        REUSED.runAlgorithm(ROOT.resolve("input.txt").toString(), ROOT.resolve("output.txt").toString(),
+                                threshold, window, pruning);
+                        Map<String, Long> actual = CheckSumCorrectness.readOutput(ROOT.resolve("output.txt"));
+                        if (!expected.equals(actual)) throw new AssertionError("Case " + cases + " order=" + order
+                                + " search=" + search + " twu=" + twu + " pruning=" + pruning + "\n" + lines
+                                + "\nexpected=" + expected + "\nactual=" + actual);
+                        if (REUSED.huiCount != actual.size()) throw new AssertionError("HUI count");
+                        variants++;
+                    }
+        // Restore the defaults for later callers.
+        REUSED.setItemOrder(AlgoSUMSafe.ItemOrder.TWU_ASC);
+        REUSED.setSearchStrategy(AlgoSUMSafe.SearchStrategy.DFS);
+        REUSED.setTwuFilter(true);
+        // IM-HUI solves the task without recency: compare with the oracle at an unbounded window.
+        Map<String, Long> all = CheckSumCorrectness.oracle(lines, threshold, Integer.MAX_VALUE);
+        IMHUI.runAlgorithm(ROOT.resolve("input.txt").toString(), ROOT.resolve("imhui.txt").toString(), threshold);
+        Map<String, Long> imhui = CheckSumCorrectness.readOutput(ROOT.resolve("imhui.txt"));
+        if (!all.equals(imhui)) throw new AssertionError("IM-HUI case " + cases + "\n" + lines
+                + "\nexpected=" + all + "\nactual=" + imhui);
         cases++;
     }
 
@@ -66,7 +102,8 @@ public class CheckSUMSafe {
             } catch (java.io.IOException expected) { rejected++; }
         }
         String report = "PASS: 9 fixed cases + " + prefixes + " prefixes from 500 random databases.\n"
-                + "Both RU on/off match exhaustive oracle (itemsets AND utility).\n"
+                + "All " + variants + " SUM-Safe component variants (3 item orders x DFS/BFS x TWU on/off x RU on/off)\n"
+                + "and IM-HUI (no recency window) match the exhaustive oracle (itemsets AND utility).\n"
                 + "Same miner instance reused across calls; invalid inputs rejected: " + rejected + ".\n"
                 + "Seed=20261021. RC>=0; nonnegative full-history utility.\n"
                 + "This section tests cold-start prefixes; retained-state updates are checked separately.\n";

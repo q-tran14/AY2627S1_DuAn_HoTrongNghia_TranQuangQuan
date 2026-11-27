@@ -48,6 +48,8 @@ public final class StudyCLI {
             System.out.println(" 9) plot              Ve hinh giong bai bao tu ket qua cua muc 8");
             System.out.println("10) pack              Tao dist/SUM-Safe.zip");
             System.out.println("11) help              Cu phap dong lenh day du");
+            System.out.println("12) components        Cuoi ky: thay component SUM-Safe + so sanh IM-HUI, EIHI");
+            System.out.println("13) plot-components   Ve hinh cho muc 12");
             System.out.println(" 0) thoat");
             String choice = ask(in, "Lua chon", "0");
             // Step 2: collect the parameters of the chosen command.
@@ -93,6 +95,15 @@ public final class StudyCLI {
                 case "9": cmd.addAll(List.of("plot", ask(in, "Thu muc ket qua", "results/local/paper"))); break;
                 case "10": cmd.add("pack"); break;
                 case "11": cmd.add("help"); break;
+                case "12": {
+                    cmd.addAll(List.of("components", ask(in, "Thu muc output", "results/local/components"),
+                            "parts=" + ask(in, "Phan (components,incremental)", "components,incremental"),
+                            "datasets=" + ask(in, "Dataset (chess,mushroom,foodmart,connect)", "chess,mushroom,foodmart,connect"),
+                            "repeats=" + ask(in, "So lan lap", "3"), "timeout=" + ask(in, "Deadline moi diem (giay)", "60"),
+                            "updates=" + ask(in, "So dot du lieu (incremental)", "5")));
+                    break;
+                }
+                case "13": cmd.addAll(List.of("plot-components", ask(in, "Thu muc ket qua", "results/local/components"))); break;
                 default: System.out.println("Lua chon khong hop le."); continue;
             }
             // Step 3: run it; errors are shown and the menu continues.
@@ -128,14 +139,25 @@ public final class StudyCLI {
      * @throws Exception if Python cannot be started or the script fails
      */
     private static void plot(String folder) throws Exception {
+        plot("scripts/plot_paper_figures.py", folder);
+    }
+
+    /**
+     * Run a figure script with Python ({@code python}, or {@code py} if that is missing).
+     *
+     * @param script path of the Python script
+     * @param folder result folder passed to the script
+     * @throws Exception if Python cannot be started or the script fails
+     */
+    private static void plot(String script, String folder) throws Exception {
         for (String python : List.of("python", "py")) {
             Process process;
             try {
-                process = new ProcessBuilder(python, "scripts/plot_paper_figures.py", folder).inheritIO().start();
+                process = new ProcessBuilder(python, script, folder).inheritIO().start();
             } catch (IOException missing) {
                 continue; // try the next launcher name
             }
-            if (process.waitFor() != 0) throw new IllegalStateException("plot_paper_figures.py failed");
+            if (process.waitFor() != 0) throw new IllegalStateException(script + " failed");
             return;
         }
         throw new IllegalStateException("Python 3 not found (python / py); install it with matplotlib");
@@ -215,6 +237,14 @@ public final class StudyCLI {
             case "paper":
                 // Experiments of Sect. 6 of the SUM paper (Figs. 16-27).
                 PaperExperiments.main(Arrays.copyOfRange(args, 1, args.length));
+                break;
+            case "components":
+                // Final-term study: component replacement + incremental comparison with IM-HUI and EIHI.
+                ComponentStudy.main(Arrays.copyOfRange(args, 1, args.length));
+                break;
+            case "plot-components":
+                if (args.length > 2) throw new IllegalArgumentException("plot-components [resultFolder]");
+                plot("scripts/plot_component_study.py", args.length == 2 ? args[1] : "results/local/components");
                 break;
             case "plot":
                 if (args.length > 2) throw new IllegalArgumentException("plot [resultFolder]");

@@ -339,7 +339,7 @@ public final class PaperExperiments {
      * @return status, final result and per-update records
      * @throws Exception if the process cannot be started or its log cannot be read
      */
-    private static Run child(Path out, String tag, String algorithm, Path input, long minUtility, Settings s,
+    static Run child(Path out, String tag, String algorithm, Path input, long minUtility, Settings s,
                              List<String> extra, int updates) throws Exception {
         // Step 1: build the command with the same JDK and class path as this process.
         Path work = out.resolve("work").resolve(tag);
@@ -360,14 +360,17 @@ public final class PaperExperiments {
             process.destroyForcibly().waitFor(30, TimeUnit.SECONDS);
         }
 
-        // Step 3: parse UPDATE and RESULT lines.
+        // Step 3: parse UPDATE, STATS (search counters of the last update) and RESULT lines.
         String text = Files.readString(log, StandardCharsets.UTF_8);
         List<Map<String, String>> updateRows = new ArrayList<>();
         Map<String, String> result = new LinkedHashMap<>();
+        Map<String, String> stats = new LinkedHashMap<>();
         for (String line : text.lines().toList()) {
             if (line.startsWith("UPDATE ")) updateRows.add(fields(line.substring(7)));
+            if (line.startsWith("STATS ")) stats = fields(line.substring(6));
             if (line.startsWith("RESULT ")) result = fields(line.substring(7));
         }
+        if (!result.isEmpty()) result.putAll(stats);
         String status;
         if (finished && process.exitValue() == 0 && !result.isEmpty()) status = "OK";
         else if (!finished || (finished && process.exitValue() == RunBaseline.TIMEOUT_EXIT)) status = "TIMEOUT";
@@ -416,7 +419,7 @@ public final class PaperExperiments {
      * @return path of the file to mine
      * @throws IOException if the file cannot be read or written
      */
-    private static Path prepare(Dataset d, Path data) throws IOException {
+    static Path prepare(Dataset d, Path data) throws IOException {
         Path source = Path.of("datasets", d.file()).toAbsolutePath();
         if (!Files.isRegularFile(source)) throw new IllegalArgumentException("Missing dataset " + source);
         if (d.limit() == 0) return source;

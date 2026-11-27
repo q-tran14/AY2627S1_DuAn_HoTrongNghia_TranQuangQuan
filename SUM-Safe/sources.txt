@@ -1,6 +1,7 @@
 src/algorithms/sum/AlgoScentedUtilityMiner.java
 src/algorithms/sum/ResidueMap.java
 src/algorithms/sum/AlgoSUMSafe.java
+src/algorithms/sum/AlgoSUMSafeMap.java
 src/tools/MemoryLogger.java
 src/experiments/CheckSumCorrectness.java
 src/experiments/CheckSUMSafe.java
@@ -68,4 +69,6 @@ vendor/spmf/ca/pfv/spmf/datastructures/collections/map/MapIntToLong.java
 vendor/spmf/ca/pfv/spmf/datastructures/collections/map/MapIntToObject.java
 vendor/spmf/ca/pfv/spmf/datastructures/collections/map/MapIntToShort.java
 src/algorithms/msum/AlgoMSUM.java
+src/algorithms/imhui/AlgoIMHUI.java
 src/experiments/PaperExperiments.java
+src/experiments/ComponentStudy.java

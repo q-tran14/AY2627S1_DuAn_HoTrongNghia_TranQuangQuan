@@ -1,7 +1,9 @@
 package experiments;
 
+import algorithms.imhui.AlgoIMHUI;
 import algorithms.msum.AlgoMSUM;
 import algorithms.sum.AlgoSUMSafe;
+import algorithms.sum.AlgoSUMSafeMap;
 import ca.pfv.spmf.algorithms.frequentpatterns.efim.AlgoEFIM;
 import ca.pfv.spmf.algorithms.frequentpatterns.efim.AlgoIMEFIM;
 import ca.pfv.spmf.algorithms.frequentpatterns.fhmds.ds.AlgoFHM_DS;
@@ -60,11 +62,11 @@ import tools.PeakHeapSampler;
 public final class RunBaseline {
     /** Every algorithm name accepted by this client, in the order shown by the help text. */
     public static final List<String> ALGORITHMS = List.of(
-            "sum-safe", "sum-original", "m-sum", "ulb-miner", "hui-miner", "fhm", "efim", "imefim",
+            "sum-safe", "sum-safe-map", "sum-original", "m-sum", "im-hui", "ulb-miner", "hui-miner", "fhm", "efim", "imefim",
             "eihi", "hui-list-ins", "fhm-freq", "fhmds", "fhmds-naive");
 
     /** Algorithms that apply the reinduction counter with window {@code maxR}. */
-    private static final Set<String> REINDUCTION = Set.of("sum-safe", "sum-original", "m-sum");
+    private static final Set<String> REINDUCTION = Set.of("sum-safe", "sum-safe-map", "sum-original", "m-sum");
 
     /**
      * Algorithms whose output, under the default options, is the complete set of itemsets with
@@ -73,14 +75,14 @@ public final class RunBaseline {
      * support constraint; fhmds variants return top-k per sliding window.
      */
     public static final Set<String> EXACT_TASK = Set.of(
-            "sum-safe", "ulb-miner", "hui-miner", "fhm", "efim", "imefim", "eihi", "hui-list-ins");
+            "sum-safe", "sum-safe-map", "im-hui", "ulb-miner", "hui-miner", "fhm", "efim", "imefim", "eihi", "hui-list-ins");
 
     /** Algorithms that keep their own state across updates and accept line ranges or batches. */
-    private static final Set<String> INCREMENTAL = Set.of("sum-safe", "eihi", "hui-list-ins");
+    private static final Set<String> INCREMENTAL = Set.of("sum-safe", "sum-safe-map", "im-hui", "eihi", "hui-list-ins");
 
     /** Option names accepted after the four positional arguments. */
     private static final Set<String> OPTION_NAMES = Set.of(
-            "batches", "maxR", "pruning", "policy", "minsupp", "k", "window", "batchSize", "sampleMs", "updateTimeout");
+            "batches", "maxR", "pruning", "policy", "minsupp", "k", "window", "batchSize", "sampleMs", "updateTimeout", "order", "search", "twu");
 
     /** Exit code used when one update exceeds {@code updateTimeout}. */
     public static final int TIMEOUT_EXIT = 3;
@@ -125,7 +127,7 @@ public final class RunBaseline {
 
         // Step 4: write the files needed by the chosen update mode (not timed).
         List<Path> parts = new ArrayList<>();
-        if (batches > 1 && algorithm.equals("sum-safe")) {
+        if (batches > 1 && (algorithm.startsWith("sum-safe") || algorithm.equals("im-hui"))) {
             // SUM-Safe reads ONLY the new transactions of each update.
             for (int b = 0; b < batches; b++) parts.add(writeLines(outputDir.resolve(name("batch", b)), lines, bounds[b], bounds[b + 1]));
         } else if (batches > 1 && !INCREMENTAL.contains(algorithm)) {
@@ -172,11 +174,11 @@ public final class RunBaseline {
         long maxR = Long.parseLong(options.getOrDefault("maxR", String.valueOf(Integer.MAX_VALUE)));
         boolean recency = REINDUCTION.contains(algorithm) && maxR < lines.size();
         boolean comparable = EXACT_TASK.contains(algorithm)
-                && !(algorithm.equals("sum-safe") && options.getOrDefault("policy", "fixed").equals("paper"))
-                && !(algorithm.equals("sum-safe") && recency);
+                && !(algorithm.startsWith("sum-safe") && options.getOrDefault("policy", "fixed").equals("paper"))
+                && !(algorithm.startsWith("sum-safe") && recency);
         // task names the output definition: equal task => equal HUI set expected (except known-faulty sum-original).
         String task = algorithm.startsWith("fhm") && !algorithm.equals("fhm") ? algorithm
-                : options.getOrDefault("policy", "fixed").equals("paper") && algorithm.equals("sum-safe") ? "dynamic-threshold"
+                : options.getOrDefault("policy", "fixed").equals("paper") && algorithm.startsWith("sum-safe") ? "dynamic-threshold"
                 : recency ? "active-items-W" + maxR
                 : "all-HUI";
         double total = Arrays.stream(updateMillis).sum();
@@ -217,6 +219,48 @@ public final class RunBaseline {
                     miner = new AlgoSUMSafe();
                     AlgoSUMSafe.ThresholdPolicy policy = options.getOrDefault("policy", "fixed").equals("paper")
                             ? AlgoSUMSafe.ThresholdPolicy.PAPER_MIN_ALL_SINGLETONS : AlgoSUMSafe.ThresholdPolicy.FIXED;
+                    // Enumeration order: twu (default), id (midterm version) or utility (SPMF SUM order).
+                    miner.setItemOrder(switch (options.getOrDefault("order", "twu")) {
+                        case "twu" -> AlgoSUMSafe.ItemOrder.TWU_ASC;
+                        case "id" -> AlgoSUMSafe.ItemOrder.ID;
+                        case "utility" -> AlgoSUMSafe.ItemOrder.UTILITY_ASC;
+                        default -> throw new IllegalArgumentException("order must be twu, id or utility");
+                    });
+                    // Component switches for the ablation study: dfs|bfs and TWU filter on/off.
+                    miner.setSearchStrategy(switch (options.getOrDefault("search", "dfs")) {
+                        case "dfs" -> AlgoSUMSafe.SearchStrategy.DFS;
+                        case "bfs" -> AlgoSUMSafe.SearchStrategy.BFS;
+                        default -> throw new IllegalArgumentException("search must be dfs or bfs");
+                    });
+                    miner.setTwuFilter(Boolean.parseBoolean(options.getOrDefault("twu", "true")));
+                    miner.initialize(minUtility, maxR, Boolean.parseBoolean(options.getOrDefault("pruning", "true")), policy);
+                }
+                miner.appendBatch(in);
+                miner.mine(out);
+                // Search statistics, printed for the component study.
+                System.out.printf(Locale.ROOT, "STATS joins=%d nodes=%d pruned=%d active=%d%n",
+                        miner.joinAttempts, miner.visitedNodes, miner.prunedBranches, miner.activeItemCount);
+                return miner;
+            }
+            case "im-hui": {
+                // IM-HUI (ETASR 2025), project re-implementation: in-memory DTB, re-mined after each update.
+                AlgoIMHUI miner = (AlgoIMHUI) state;
+                if (miner == null) {
+                    miner = new AlgoIMHUI();
+                    miner.initialize(minUtility);
+                }
+                miner.appendBatch(in);
+                miner.mine(out);
+                System.out.printf(Locale.ROOT, "STATS joins=%d eucsPruned=%d%n", miner.joinCount, miner.eucsPruned);
+                return miner;
+            }
+            case "sum-safe-map": {
+                // Midterm SUM-Safe (HashMap + BitSet, ID order), kept for the data-structure ablation.
+                AlgoSUMSafeMap miner = (AlgoSUMSafeMap) state;
+                if (miner == null) {
+                    miner = new AlgoSUMSafeMap();
+                    AlgoSUMSafeMap.ThresholdPolicy policy = options.getOrDefault("policy", "fixed").equals("paper")
+                            ? AlgoSUMSafeMap.ThresholdPolicy.PAPER_MIN_ALL_SINGLETONS : AlgoSUMSafeMap.ThresholdPolicy.FIXED;
                     miner.initialize(minUtility, maxR, Boolean.parseBoolean(options.getOrDefault("pruning", "true")), policy);
                 }
                 miner.appendBatch(in);
