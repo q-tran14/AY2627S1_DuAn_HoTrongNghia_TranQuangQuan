@@ -1,0 +1,7 @@
+Algorithms with comparable=true solve the same task (all itemsets with utility >= min_utility on
+the cumulative database); their canonical HUI sets (sorted items + utility) must be identical.
+comparable=false runs (sum-original, fhm-freq, fhmds*, SUM-Safe with paper policy or small maxR) are listed for information.
+
+percent=10: AGREE
+  m-sum (not comparable): 7c61a0227fffb6be hui=9594
+  sum-safe (not comparable): 7c61a0227fffb6be hui=9594

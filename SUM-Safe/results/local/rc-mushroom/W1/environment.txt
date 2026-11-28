@@ -1,0 +1,16 @@
+date=2026-11-12T18:12:27.117243300+07:00[Asia/Saigon]
+java.version=25.0.4.1
+java.vendor=Oracle Corporation
+os=Windows 11 10.0 amd64
+available_processors=16
+child_xmx=4g
+timeout_seconds=300
+repeats=1
+shuffle_seed=20261112
+forwarded_options=maxR=1
+input=C:\claude test\Midterm\SUM-Safe\datasets\mushroom_utility_spmf.txt
+input_sha256=5ba539a025fb67a6268f48e041d27481e4914dbd97a65e9a89a899cae86b9f04
+transactions=8124
+total_utility=3413720
+memory=sampled peak of used heap (Runtime total-free) every sampleMs, see tools.PeakHeapSampler
+time=wall clock around the algorithm calls inside the child JVM; excludes JVM start-up and batch-file preparation

@@ -1,0 +1,3 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+chess_utility_spmf.txt,3196,2156659,30,646998,sum-safe,1,OK,0,68,c808e4a3accf97a9,false,48368.524,48368.524,342.709,1
+chess_utility_spmf.txt,3196,2156659,30,646998,m-sum,1,OK,0,68,c808e4a3accf97a9,false,535.592,535.592,62.238,1

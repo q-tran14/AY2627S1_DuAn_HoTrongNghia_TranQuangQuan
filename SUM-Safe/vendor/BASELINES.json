@@ -1,0 +1,279 @@
+{
+  "copied_date": "2026-11-12",
+  "origin": "Local SPMF source tree 'C:/claude test/ca' (files dated 2026-11-11); exact upstream release not recorded. Files copied byte-for-byte, unmodified.",
+  "note": "This tree's rminer_sminer/AlgoScentedUtilityMiner.java differs from the one in SOURCE.json (lacks @FILETYPE/@SOURCE header lines); the SOURCE.json copy was kept and nothing in it was overwritten. MemoryLogger.java was identical and not recopied.",
+  "license": "GPL-3.0, see LICENSE_SPMF_GPL3.txt",
+  "compile_list": "vendor/sources-baselines.txt",
+  "baselines": [
+    {
+      "name": "ULB-Miner",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/ulbminer/AlgoULBMiner.java",
+      "role": "Static HUIM; paper Sect. 6.1 baseline (m-SUM is built on it)",
+      "reference": "Duong et al. 2018"
+    },
+    {
+      "name": "EIHI",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoEIHI.java",
+      "role": "Incremental HUIM; paper Sect. 6.3 baseline",
+      "reference": "Fournier-Viger et al. 2015"
+    },
+    {
+      "name": "FHM-Freq",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoFHM_Freq.java",
+      "role": "Support-constrained HUIM; paper Sect. 6.2 baseline (FHM-frequent)",
+      "reference": "paper ref. [20]"
+    },
+    {
+      "name": "FHMDS",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/AlgoFHM_DS.java",
+      "role": "Sliding-window stream HUIM; paper Sect. 6.4 baseline",
+      "reference": "Dawar et al. 2017"
+    },
+    {
+      "name": "naive-FHMDS",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/naive/AlgoFHMDS_Naive.java",
+      "role": "Sliding-window stream HUIM; paper Sect. 6.4 baseline",
+      "reference": "Dawar et al. 2017"
+    },
+    {
+      "name": "HUI-Miner",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoHUIMiner.java",
+      "role": "Static utility-list foundation",
+      "reference": "Liu & Qu 2012"
+    },
+    {
+      "name": "FHM",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoFHM.java",
+      "role": "Static utility-list with EUCP",
+      "reference": "Fournier-Viger et al. 2014"
+    },
+    {
+      "name": "EFIM",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/AlgoEFIM.java",
+      "role": "Static projection-based HUIM",
+      "reference": "Zida et al. 2015"
+    },
+    {
+      "name": "IMEFIM",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/AlgoIMEFIM.java",
+      "role": "EFIM variant in SPMF, extra comparison candidate",
+      "reference": "SPMF"
+    },
+    {
+      "name": "HUI-LIST-INS",
+      "entry": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoHUI_LIST_INS.java",
+      "role": "Incremental HUIM with transaction insertion (paper ref. [11])",
+      "reference": "Lin et al."
+    }
+  ],
+  "files": [
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/AlgoEFIM.java",
+      "sha256": "d35241150338d05aab120ea299c350b0ca34b275350fb825c83425a933d0ce06"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/AlgoIMEFIM.java",
+      "sha256": "871c8bab7245b18ff52dc71f9cfe9265260faedd033fd0dde0ce5622bb189989"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/Dataset.java",
+      "sha256": "f08725870cb072084483642b7a808a61a20ab3ff0c204293a2587132136286dc"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/Itemset.java",
+      "sha256": "16b01d578adadb8a2e32a076cc14372c2a0dc90fc4df3562b937620f2fa61ccb"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/Itemsets.java",
+      "sha256": "0353fec040367b746dd72400b48653dd387752287c29594c4e780fb8848641f2"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/efim/Transaction.java",
+      "sha256": "31d6c0683d328685e4944b0546ae5cafe5db6574b061a344a0f9f4c0d574ac3d"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/AlgoFHM_DS.java",
+      "sha256": "1498063f7d828e042369a812eb50f2f2ecd6b7191fed69c8afc258116f1e2c84"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/Batch.java",
+      "sha256": "4ff08aec4538c0a924cd0f565ea00b174b53fc021fbedd630e4840eff5152f4a"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/Batch_wise_TWU.java",
+      "sha256": "dbebe96e29c550e06ba4efe0f8e83273732f57f8ad3c0c54404cf3270bf20a7b"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/Element.java",
+      "sha256": "70b7e64753ca6e3d5aae83b197b1ed32c4914153457d4513cb52d8295a99e0b9"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/FMAP_TWU.java",
+      "sha256": "e6572cdaace1fbf448c712197c06fa4869818f81833c57ce987e19eb61235b9c"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/Itemset.java",
+      "sha256": "272f3de1d5a08100a65910ef80b2d3e7ad47095cfe71974fe3b44d7a198d2906"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/ds/UtilityList.java",
+      "sha256": "b702614333c3a0cdad3c2478b9d22d7e34e1885c1413fedf653deb153300fb6c"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/naive/AlgoFHMDS_Naive.java",
+      "sha256": "81cecd978ecf8fb9fdde798ecafd052e8e175953b9e0d72ae01a158599282ef9"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/naive/Batch.java",
+      "sha256": "069c0d2e9f1258fbdcad223a28d46a1faba01fceb05761ac68334f2fdc9d702d"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/naive/Element.java",
+      "sha256": "baafd33a19823dcba3d5bca5a87bb5352783e98e02e7e5ae5105f88f1a8540ee"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/naive/Itemset.java",
+      "sha256": "98d24fd734ebac66c6ea7a94b6250ac0c59e3c437738de665650bca5dc1725b2"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/fhmds/naive/UtilityList.java",
+      "sha256": "41056d387bb380e13ff9d7fc3ad52ca01bdd5f6fdbaa43eb4a39cd2e01fc6395"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoEIHI.java",
+      "sha256": "cd68cd2a1d45b4d6ee6f5599636a2e04da7e8f582245f7ddb94f154929df362b"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoFHM.java",
+      "sha256": "48357ab215a88060302c3ec1acb7a0e61e7f8add1f3024b5123fdd2737d8afbc"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoFHM_Freq.java",
+      "sha256": "74c98ef279a13d500401090b1a40d388bfc3c901283795190b5bd6a710f669d2"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoHUIMiner.java",
+      "sha256": "0838f8dcc656840812c9d9f8039540626dfb7ba14ecb8aebba6eaab7fbf4ffdd"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/AlgoHUI_LIST_INS.java",
+      "sha256": "404a71064da6ad6c5347c47f8a933a4cd178db6498ad48cb67d8919033c9bb15"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/Element.java",
+      "sha256": "6054093b17d6d8605b31fc6e9269085f59ae81ffebdbec9f8cc8470a7ec62cb5"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/UtilityList.java",
+      "sha256": "fdcaba14014a525f00957e6cf42b278e70603e6fedcd2279b8125162871ed992"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/UtilityListEIHI.java",
+      "sha256": "832154ba771e6a632aa2d071f859d920614781d0fa86ded21e93b81769311466"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/hui_miner/UtilityListFHM.java",
+      "sha256": "71fd0e629de65c00e5c166a835a1c0f5501b8f261f6435dc4452a2a02348d4e4"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/ulbminer/AlgoULBMiner.java",
+      "sha256": "50a701cec3689ffbdbe333b77520ec27f3263ee2482a39dba32734119cb7529c"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/ulbminer/Element.java",
+      "sha256": "f54bb7efd098927a48ed4d8c267c8df35671a49d89546af4e831a2d8aac97cb1"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/ulbminer/UtilityListBuffer.java",
+      "sha256": "fd9b6dd496afa993c6acdfb4d42b4cd1d22404823b8c03910a3a901384ad9257"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/upgrowth_ihup/AlgoUPGrowth.java",
+      "sha256": "fac9840d70686195f7510f6442d7174b5a6b5489c14f3a67f4fba33ff790f943"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/upgrowth_ihup/Item.java",
+      "sha256": "25b4e4163fdfcb20bfdeeb35ac87c0bfc7fc5dc10e2af4b333a77c6c82fd313c"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/upgrowth_ihup/Itemset.java",
+      "sha256": "502a5877a34fdb6bcabfe97494b88324b6a640d740b1ef64c94c83ccf69cd9fd"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/upgrowth_ihup/UPNode.java",
+      "sha256": "3e5c71c658cbfe9167575589c47c88b0dc914977d9e83e90e0bbe0693de4b462"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/algorithms/frequentpatterns/upgrowth_ihup/UPTree.java",
+      "sha256": "657c097d9f4a48e51515e7b5527efe9dd51fec4deb1ef4e9b6572181b3f5ff7f"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/comparators/ComparatorInt.java",
+      "sha256": "85f0fe3da483b6ea71e7429f37bccf8ee34d60f0663e7b0ff21cfb2d42303659"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/comparators/ComparatorObject.java",
+      "sha256": "7b27d70162842a702e276ba9ebc93ca4cb14b3987a7d0e98a5439557058613e5"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/list/ArrayListInt.java",
+      "sha256": "e1b5476e4949f1df7a6167ebecfaef492c2db02adf8e0418348347f279f185ad"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/list/ArrayListObject.java",
+      "sha256": "667be50614e8ad364b5efa218df0abe818954433eb9cca36e21b1cd0ba99940d"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/list/ListInt.java",
+      "sha256": "a4efd3df8575ffcdb27be97d67b12fbdca3fb9d07db761a7a9d9ecee43e744fc"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/list/ListObject.java",
+      "sha256": "722e82f22723b02855c1499b15483b444d75cfe68ccde591674ff4b54e6555ae"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/AMapIntToLong.java",
+      "sha256": "10c77f5531a31a6d0dc9e8d709ff79195cf054f061847d8c9707dd9465c4b0e8"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/AMapIntToObject.java",
+      "sha256": "423b94aa2e617e6747e7d7e086b5f75766014f8737679540ac3089be7d3378b8"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/AMapIntToShort.java",
+      "sha256": "dfb80278cd7ec7ef14285aba00d77f9784b9b0099628816629551cc93a20e254"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/LMapIntToInt.java",
+      "sha256": "d78af661dbc775cddbb08207c84a275f0812f882fc82ff724ba964eb55cb3e63"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/LMapIntToLong.java",
+      "sha256": "c8f1f9e50ed0df4b255595af714f898c6c5abd489ac6986a9d17891a2c96214d"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/LMapIntToObject.java",
+      "sha256": "c9537487b9f92426cb2de18f629b626140823502498852fdb2e127144f1d5c98"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/MapIntToInt.java",
+      "sha256": "b18301bc1b73236e0b7d03aded2255c9e5ab53ff0bb8be113ceae80b246c10f5"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/MapIntToLong.java",
+      "sha256": "267f4ac4ead813bc2dc7eecb8412bafd96c3627078f972bb43d28feae1fe2a56"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/MapIntToObject.java",
+      "sha256": "e6b3b2055527dfc02be06df2e50119625440c6765edbef8963f2889cb0cf2a44"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/datastructures/collections/map/MapIntToShort.java",
+      "sha256": "ca6c5c3715f9bc90edd97014f07641fecec4a8b4efc4a468f989e44b5c20e490"
+    },
+    {
+      "path": "vendor/spmf/ca/pfv/spmf/tools/MemoryLogger.java",
+      "sha256": "9b24e47725fa17bcef85dec02e6da10242670a3ea929b21796b9503b1861aec2"
+    }
+  ]
+}

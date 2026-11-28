@@ -1,0 +1,5 @@
+dataset,pruning,HUI,joins,median_ms,min_ms,max_ms
+foodmart,false,9,44,2.897,2.888,2.899
+foodmart,true,9,40,3.013,2.847,3.366
+mushroom,false,4091,4083,44.236,42.55,48.226
+mushroom,true,4091,4083,42.825,42.403,42.986

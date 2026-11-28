@@ -1,0 +1,13 @@
+dataset,pruning,repeat,HUI,joins,nodes,pruned,load_ms,prepare_ms,mine_ms
+foodmart,true,3,9,40,11,2,5.846,0.790,4.374
+foodmart,false,3,9,44,11,0,6.044,0.749,3.883
+foodmart,false,2,9,44,11,0,5.720,0.699,3.118
+foodmart,false,1,9,44,11,0,5.652,0.705,3.192
+foodmart,true,1,9,40,11,2,5.879,0.774,3.831
+foodmart,true,2,9,40,11,2,5.907,0.704,3.037
+mushroom,true,3,4091,4083,4095,0,16.419,1.617,37.112
+mushroom,false,3,4091,4083,4095,0,12.558,1.602,40.195
+mushroom,false,2,4091,4083,4095,0,12.698,1.684,39.472
+mushroom,false,1,4091,4083,4095,0,12.230,1.649,39.321
+mushroom,true,1,4091,4083,4095,0,12.307,1.696,39.803
+mushroom,true,2,4091,4083,4095,0,12.422,1.644,38.918

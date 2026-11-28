@@ -1,165 +1,122 @@
-# SUM-Safe — kiểm chứng SUM và khai phá HUI
+# SUM-Safe
 
-Đề tài: **Research and Development of Solutions for Mining High-Utility Itemsets from Incremental Datasets**.
+**Đề tài:** Research and Development of Solutions for Mining High-Utility Itemsets from Incremental Datasets
 
-Sinh viên: Hồ Trọng Nghĩa – 520K0163; Trần Quang Quân – 520H0569. Giảng viên: Nguyễn Chí Thiện.
+**Sinh viên:** Hồ Trọng Nghĩa (520K0163), Trần Quang Quân (520H0569). **GVHD:** TS. Nguyễn Chí Thiện
 
-Bộ này tập trung vào kiểm chứng cơ chế khai phá của cài đặt SUM phân phối bởi SPMF và bản Java thử nghiệm SUM-Safe. Đã có mining kernel theo utility không âm, relevance của singleton, cập nhật giữ lịch sử qua các batch trong cùng tiến trình và chính sách tăng ngưỡng theo cách diễn giải công thức mục 4.3 của paper. Cách chọn minimum và giới hạn được ghi trong docs/INCREMENTAL_API.md; chưa có lưu/khôi phục phiên ra đĩa.
+Dự án dựa trên thuật toán **SUM** (Sra & Chand, 2024). Bản SUM gốc trong SPMF có thể bỏ sót HUI. Nhóm viết **SUM-Safe** để sửa lỗi này, rồi:
 
-## Chạy bằng CMD hoặc PowerShell
+- **Giữa kỳ:** lặp lại thực nghiệm của bài báo (Hình 16–27).
+- **Cuối kỳ:** thay từng component của SUM-Safe để xem component nào quan trọng, và so sánh với IM-HUI (2025) trên dữ liệu tăng dần.
 
-Giải nén ZIP trước khi chạy. Cần **JDK 25**, không chỉ JRE. Không cần Maven, Gradle, mạng, PowerShell script hay Set-ExecutionPolicy.
+## Yêu cầu
 
-**Cách mở CMD đúng thư mục sau khi giải nén:**
+- **JDK 25**. Không cần Maven hay thư viện ngoài.
+- **Python 3 + matplotlib**: chỉ cần khi vẽ hình.
 
-1. Mở thư mục `SUM-Safe` bằng File Explorer. Đây là thư mục có file `run.cmd` và `README.md` này.
-2. Nhấn vào thanh địa chỉ của File Explorer, nhập `cmd` rồi nhấn Enter.
-3. Trong cửa sổ CMD vừa mở, chạy:
-
-```bat
-run.cmd demo
-run.cmd check
-run.cmd incremental-demo
-```
-
-Nếu dùng PowerShell, mở terminal tại chính thư mục có file `run.cmd`, rồi chạy:
-
-```powershell
-.\run.cmd demo
-.\run.cmd check
-.\run.cmd incremental-demo
-```
-
-Thư mục có thể nằm ở bất kỳ ổ đĩa hoặc vị trí nào. run.cmd tự xác định vị trí của nó và dùng thư mục đó làm gốc cho các đường dẫn tương đối; không cần sửa source theo đường dẫn máy người chạy. Mỗi lần gọi run.cmd, script tạo build/classes nếu cần, biên dịch source rồi thực hiện lệnh đã chọn.
-
-run.cmd tìm JDK qua SUM_JDK, JAVA_HOME, PATH, rồi JDK đi kèm extension Java của VS Code. Nếu không tìm thấy, script dừng và báo lỗi. Khi đó:
-
-- Nếu máy chưa có JDK, cài JDK 25.
-- Nếu máy đã có JDK nhưng script không tìm thấy, đặt SUM_JDK bằng đường dẫn thực tế đến thư mục JDK có cả bin/javac.exe và bin/java.exe.
-
-Ví dụ cú pháp trong CMD, **phải thay DUONG_DAN_THUC_TE_DEN_THU_MUC_JDK bằng vị trí JDK trên máy đang chạy**:
+Nếu `run.cmd` không tìm thấy JDK, đặt biến `SUM_JDK` trỏ tới thư mục JDK:
 
 ```bat
-set "SUM_JDK=DUONG_DAN_THUC_TE_DEN_THU_MUC_JDK"
-run.cmd demo
+set "SUM_JDK=C:\duong\dan\toi\jdk-25"
 ```
 
-Thiết lập set chỉ áp dụng trong cửa sổ CMD hiện tại. Vị trí cài JDK và vị trí đặt dự án có thể ở hai ổ đĩa khác nhau. Script biên dịch với --release 25, heap chạy giới hạn 512 MB.
+## Cách chạy
 
-## Các lệnh
+Mở CMD trong thư mục `SUM-Safe`, rồi chạy `run.cmd` **không kèm tham số** để mở menu. Chọn số, nhập tham số; nhấn Enter để giữ giá trị mặc định. Trong PowerShell, gõ `.\run.cmd`.
 
-| Lệnh | Mục đích |
-|---|---|
-| run.cmd demo | Source SPMF nguyên gốc → phản ví dụ → SUM-Safe → oracle |
-| run.cmd demo 8 | Cùng input, đổi ngưỡng xuống 8 để đối chiếu |
-| run.cmd check | Cả bộ kiểm tra batch và cập nhật giữ trạng thái |
-| run.cmd incremental-demo | Thêm 3 batch, ngưỡng động 10 → 14 → 20, đối chiếu oracle |
-| run.cmd incremental-check | Kiểm tra state, threshold, reinduction và cập nhật lỗi |
-| run.cmd incremental fixed results/local/session 10 1 datasets/incremental/batch-01.txt datasets/incremental/batch-02.txt | Thêm lần lượt hai file với ngưỡng cố định |
-| run.cmd incremental paper results/local/session-paper 10 1 datasets/incremental/batch-01.txt datasets/incremental/batch-02.txt | Thêm lần lượt hai file với ngưỡng động |
-| run.cmd original-check | Tái hiện các sai khác đã biết trên bản local của SUM; exit 1 là dự kiến |
-| run.cmd run safe datasets/DB_Utility.txt results/local/safe.txt 30 10 | Chạy bản sửa |
-| run.cmd run safe datasets/DB_Utility.txt results/local/no-prune.txt 30 10 false | Bản sửa, tắt quyết định cắt RU |
-| run.cmd run original datasets/DB_Utility.txt results/local/original.txt 30 10 | Chạy source SPMF chính thức |
-| run.cmd pack | Tạo một file ZIP thông thường: dist/SUM-Safe.zip |
-
-Trong PowerShell thêm `.\` trước `run.cmd`. Nếu tên input/output có dấu cách, đặt trong dấu nháy kép. Các tham số run lần lượt là phiên bản, input, output, minUtility, maxR và tùy chọn cắt RU của bản safe.
-
-## Tùy chỉnh dữ liệu và tham số
-
-Các lệnh demo dùng cấu hình có sẵn để minh họa. Dùng `run` hoặc `incremental` khi muốn chọn dữ liệu và tham số; không cần sửa source Java.
-
-| Tham số | Có thể chọn | Ý nghĩa |
+| Mục | Lệnh | Làm gì |
 |---|---|---|
-| `safe` / `original` | Bản nhóm viết / source SUM gốc | Chọn phương pháp chạy một lần |
-| `input`, `output` | Đường dẫn tương đối hoặc tuyệt đối | Đổi dataset và nơi ghi tập HUI |
-| `minUtility` | Số nguyên dương | Ngưỡng utility tuyệt đối, không phải phần trăm |
-| `maxR` | Số nguyên không âm | Số giao dịch vắng mặt tối đa kể từ lần xuất hiện cuối của từng item |
-| RU pruning | `true` hoặc `false`, mặc định `true` | Bật/tắt quyết định cắt nhánh bằng remaining utility của SUM-Safe |
-| Policy incremental | `fixed` hoặc `paper` | Giữ ngưỡng hoặc tăng theo MIN_ALL_SINGLETONS đã mô tả |
-| Danh sách batch | Một hoặc nhiều file, theo thứ tự | Mỗi file chỉ chứa các giao dịch mới |
+| 1 | `run.cmd demo` | Ví dụ SUM gốc bỏ sót HUI, SUM-Safe tìm đúng |
+| 2 | `run.cmd check` | Kiểm tra SUM-Safe và IM-HUI với đáp án vét cạn |
+| 3 | `run.cmd incremental-demo` | Thêm 3 đợt dữ liệu, ngưỡng tăng dần |
+| 4 | `run.cmd original-check` | Tái hiện lỗi của SUM gốc (exit 1 là bình thường) |
+| 5 | `run.cmd run safe <input> <output> <minUtil> <maxR>` | Chạy SUM-Safe trên một file |
+| 6 | `run.cmd baseline <thuật toán> <input> <outDir> <minUtil>` | Chạy một thuật toán bất kỳ |
+| 7 | `run.cmd benchmark ...` | Chạy nhiều thuật toán × nhiều ngưỡng |
+| 8–9 | `run.cmd paper` / `run.cmd plot` | Thực nghiệm giữa kỳ (giống bài báo) và vẽ hình |
+| 12–13 | `run.cmd components` / `run.cmd plot-components` | Thực nghiệm cuối kỳ và vẽ hình |
+| 10 | `run.cmd pack` | Đóng gói `dist/SUM-Safe.zip` |
+| 11 | `run.cmd help` | Xem cú pháp đầy đủ |
 
-Chạy một lần, chọn ngưỡng 30, maxR 10, tắt RU; đường dẫn output có dấu cách:
-
-```bat
-run.cmd run safe datasets/DB_Utility.txt "results/local/my run.txt" 30 10 false
-```
-
-Chạy cập nhật, giữ ngưỡng 10, maxR 1, tắt RU:
+Ví dụ:
 
 ```bat
-run.cmd incremental fixed results/local/custom-fixed 10 1 --pruning false datasets/incremental/batch-01.txt datasets/incremental/batch-02.txt
+run.cmd run safe datasets/DB_Utility.txt results/local/out.txt 30 10 true true
+run.cmd baseline efim datasets/foodmart.txt results/local/efim 2403
 ```
 
-Chạy cùng dữ liệu với ngưỡng động và RU bật:
+**Thuật toán có thể chạy:** `sum-safe`, `sum-safe-map`, `sum-original`, `m-sum`, `im-hui`, `ulb-miner`, `hui-miner`, `fhm`, `efim`, `imefim`, `eihi`, `hui-list-ins`, `fhm-freq`, `fhmds`, `fhmds-naive`.
+
+**Tùy chọn của `sum-safe`:**
+
+| Tùy chọn | Ý nghĩa |
+|---|---|
+| `order=twu\|id\|utility` | Thứ tự item |
+| `search=dfs\|bfs` | Cách duyệt |
+| `twu=false` | Tắt lọc TWU |
+| `pruning=false` | Tắt cắt nhánh RU |
+| `relevance=false` | Tắt lọc item theo maxR/RC; kết quả là HUI trên toàn bộ item |
+| `batches=N` | Chia dữ liệu thành N đợt |
+
+Với lệnh một file, hai cờ cuối lần lượt là RU pruning và RC: `run.cmd run safe input output minUtility maxR true false` giữ RU và tắt RC. Với `baseline`, dùng `relevance=false` để làm tương tự. Khi tắt RC, `maxR` không còn giới hạn item được xét và output có thể khác chế độ RC bật.
+
+**Dữ liệu vào** theo định dạng SPMF, mỗi dòng một giao dịch: `item1 item2 ...:tổngUtility:util1 util2 ...`
+
+## Thực nghiệm
+
+**Giữa kỳ, lặp lại bài báo:**
 
 ```bat
-run.cmd incremental paper results/local/custom-paper 10 1 --pruning true datasets/incremental/batch-01.txt datasets/incremental/batch-02.txt
+run.cmd paper results/local/paper timeout=120 xmx=4g
+run.cmd plot results/local/paper
 ```
 
-`--pruning` phải đặt trước danh sách file batch. Nếu bỏ tùy chọn này, RU được bật như các lệnh cũ. CSV `batches.csv` ghi ngưỡng thực dùng và cột `pruning`. Thay đổi thứ tự hoặc nội dung batch sẽ thay đổi lịch sử và có thể thay đổi kết quả.
+Hình được ghi vào `results/local/paper/figures/fig16.png` … `fig27.png`.
 
-Các tham số còn lại dùng **theo vị trí** đúng cú pháp; hiện chưa có các cờ `--input`, `--min-utility`, menu tương tác hoặc file cấu hình JSON. `maxR=0` giữ những item có mặt trong giao dịch cuối. Mỗi lệnh incremental tạo một phiên RAM mới; các batch trong cùng lệnh chia sẻ lịch sử.
-
-Xem trợ giúp bằng `run.cmd help`, `run.cmd --help` hoặc `run.cmd -h`. Trong PowerShell thêm `.\` trước `run.cmd`. Tham số sai được báo bằng `ERROR` và mã thoát 2; `original-check` dùng mã 1 để thể hiện các sai khác đã biết của baseline.
-
-Phân tích số liệu pilot đã lưu (Python 3, không cần cài thư viện ngoài):
+**Cuối kỳ, thay component và so sánh với IM-HUI:**
 
 ```bat
-python scripts/analyze_results.py --output-dir results/local/analysis
+run.cmd components results/local/components repeats=3 timeout=60 updates=5
+run.cmd plot-components results/local/components
 ```
 
-Đây là phân tích lại CSV lịch sử, không phải chạy benchmark mới. `--output-dir` nhận đường dẫn tương đối tính từ SUM-Safe hoặc đường dẫn tuyệt đối.
+Hình được ghi vào `results/local/components/figures/`. Kết quả và diễn giải nằm trong [docs/FINAL_STUDY.md](docs/FINAL_STUDY.md).
 
-Giới hạn tùy chỉnh hiện tại: heap 512 MB được đặt trong `run.cmd`; seed và số database của bộ kiểm chứng được đặt trong source test. Script pilot hiện cố định prefix 200 giao dịch, top 12 item, ngưỡng 5% và ba lượt đo; các giá trị này chưa được đưa thành option CLI. Kích thước mỗi batch do bạn chuẩn bị trong các file đầu vào.
+Mỗi lần chạy dùng một JVM riêng và có deadline. Điểm vượt deadline được ghi `TIMEOUT` và không vẽ. Chạy lại cùng lệnh thì phần đã xong được bỏ qua.
 
-Ví dụ hai giao dịch giải thích trong báo cáo có thể chạy bằng:
+## Kết quả chính
 
-```bat
-run.cmd run original datasets/examples/two-transactions.txt results/local/two-original.txt 8 10
-run.cmd run safe datasets/examples/two-transactions.txt results/local/two-safe.txt 8 10
-```
+- **Thực nghiệm cuối kỳ:** mọi biến thể đều ra cùng tập HUI. Đổi component chỉ thay đổi tốc độ và bộ nhớ.
+- **Thứ tự item** ảnh hưởng nhiều nhất. Trên Chess, thứ tự TWU nhanh hơn thứ tự ID khoảng 50 lần.
+- **Cắt nhánh RU** bắt buộc với dữ liệu dense. Không có RU thì không chạy xong.
+- **BFS** nhanh ngang DFS nhưng tốn bộ nhớ gấp tối đa 5,6 lần.
+- **So với IM-HUI (2025):**
+  - Trên Chess, Mushroom và Connect (dense), SUM-Safe nhanh hơn 3–8 lần.
+  - Trên Foodmart (sparse), SUM-Safe chậm hơn khoảng 9 lần vì thiếu EUCS.
 
-Cả hai bản trả `1 3 #UTIL: 9`. Đây là ví dụ minh họa cách lập map và ghép itemset; phản ví dụ bỏ sót vẫn dùng file triple-only-high trong lệnh demo.
-
-Dữ liệu input theo định dạng SPMF: `itemIDs:transactionUtility:itemUtilities`. ID là số nguyên dương, không trùng trong một giao dịch; utility không âm, số lượng utility khớp số item, và transactionUtility bằng tổng itemUtilities.
-
-## Kết quả mong đợi
-
-Demo ngưỡng 10: input `1 2 3:12:4 4 4`, oracle tìm {1,2,3}:12; source gốc bỏ sót; Safe tìm đúng. Demo thoát thành công khi bản sửa khớp oracle, đồng thời vẫn in MISMATCH của bản gốc.
-
-Check: 9 ca cố định + 2.759 prefix từ 500 database, cả RU bật/tắt khớp itemset và utility; 5 input sai bị từ chối. Kiểm tra hữu hạn bổ trợ lập luận đúng, không chứng minh hiệu năng tổng quát.
-
-Check còn kiểm tra riêng API giữ trạng thái: 7.036 snapshot từ 500 chuỗi ngẫu nhiên và 4 chuỗi cố định, xét fixed/paper và RU bật/tắt. Input bị xóa sau append; mine vẫn khớp vét cạn và chạy lại toàn prefix tại cùng ngưỡng. Khi chạy incremental, mỗi file phải chỉ chứa phần dữ liệu mới; các batch trong một lệnh dùng chung state trong RAM.
-
-## Cấu trúc
+## Cấu trúc thư mục
 
 ```text
 SUM-Safe/
-  run.cmd                 Điểm chạy chung cho CMD / PowerShell
-  sources.txt             Danh sách source cần biên dịch
-  src/                    SUM local, SUM-Safe, oracle, runner và demo
-  vendor/spmf/            Ba file source gốc từ SPMF, giữ package/copyright
-  vendor/SOURCE.json      URL, ngày tải và SHA-256
-  LICENSE_SPMF_GPL3.txt   Giấy phép SPMF
-  datasets/               Mẫu, phản ví dụ, Foodmart và Mushroom dùng trong pilot
-  docs/                   Ghi chú kỹ thuật và hướng dẫn viết báo cáo
-  evidence/               Log / CSV / manifest đã kiểm chứng, có phân biệt ngày chạy
-  scripts/                Pilot Python tùy chọn; demo và check không cần Python
-  build/                  Tự sinh khi chạy, không đóng gói
-  results/local/          Kết quả mỗi lần chạy, không tự đóng gói
-  dist/                   ZIP tạo bằng lệnh pack
+  run.cmd          Điểm chạy chung (biên dịch + chạy)
+  src/algorithms/  Thuật toán (server): SUM-Safe, m-SUM, IM-HUI
+  src/experiments/ Thực nghiệm (client)
+  vendor/spmf/     Baseline SPMF, giữ nguyên source
+  datasets/        Dữ liệu SPMF (Chess, Mushroom, Connect, Accidents, Foodmart, ...)
+  scripts/         Script Python vẽ hình
+  docs/            Ghi chú cho báo cáo
+  results/local/   Kết quả chạy (không đưa lên git)
 ```
 
-Sau khi có kết quả mới, chỉ chọn bằng chứng muốn nộp và chép vào evidence với ngày, cấu hình tương ứng, rồi chạy pack. Pack đóng gói theo danh sách cho phép; không lấy file cá nhân, .git, build hay log chưa chọn trong results/local. ZIP chứa đầy đủ source chính thức dùng demo, không phụ thuộc tmp hoặc thư mục bên ngoài. Thư mục report là tùy chọn đối với lệnh pack. Báo cáo đang chỉnh trực tiếp ở project LaTeX riêng; trước khi nộp, chép bản nguồn và PDF mới vào report hoặc gửi kèm báo cáo riêng theo yêu cầu thầy. Pack không tự lấy báo cáo từ ngoài SUM-Safe.
+## Tài liệu
 
-## Báo cáo và nguồn
+- [docs/FINAL_STUDY.md](docs/FINAL_STUDY.md): kết quả cuối kỳ.
+- [docs/SUM_SAFE_JAVA.md](docs/SUM_SAFE_JAVA.md): giải thích code SUM-Safe.
+- [docs/INCREMENTAL_API.md](docs/INCREMENTAL_API.md): API dữ liệu tăng dần.
+- [docs/REPORT_GUIDE.md](docs/REPORT_GUIDE.md): hướng dẫn viết báo cáo.
 
-- Đọc docs/REPORT_GUIDE.md để phân biệt nội dung paper, cài đặt, đóng góp và giới hạn.
-- docs/INCREMENTAL_API.md mô tả API mới, ví dụ ba batch, ngưỡng động và kiểm chứng.
-- docs/SUM_SAFE_JAVA.md giải thích code, lập luận, test và pilot. Phần thống kê ngày 21/10 là kết quả trước đây, không gán thành số liệu đo mới.
-- Paper: Sra & Chand, DOI https://doi.org/10.1007/s41019-023-00229-4.
-- Tài liệu SPMF: https://www.philippe-fournier-viger.com/spmf/ScentedMiner_utility.php.
-- Source SPMF có bản quyền và GPL; giữ nguyên header. SUM-Safe là tên thử nghiệm, không tuyên bố là thuật toán mới đã được công bố.
+## Nguồn
 
-Bộ này chứa chương trình và bằng chứng giữa kỳ. Trước khi nộp cần đồng bộ bản báo cáo hiện tại, nguồn code, tài liệu hướng dẫn và các kết quả được trích dẫn.
+- **SUM:** Sra & Chand, *Data Science and Engineering*, 2024. DOI [10.1007/s41019-023-00229-4](https://doi.org/10.1007/s41019-023-00229-4).
+- **IM-HUI:** Meruva & Venkateswarlu, *ETASR* 15(1), 2025. DOI 10.48084/etasr.9295. Nhóm tự cài lại từ mã giả.
+- **SPMF:** <https://www.philippe-fournier-viger.com/spmf/>. Source có bản quyền, theo giấy phép GPL v3 (`LICENSE_SPMF_GPL3.txt`).

@@ -1,0 +1,2 @@
+dataset,percent,min_utility,algorithm,ok_runs,runs,statuses,hui,median_total_ms,min_total_ms,max_total_ms,median_peak_heap_mb
+mushroom_utility_spmf.txt,10,341372,ulb-miner,1,1,OK,9594,755.658,755.658,755.658,55.963

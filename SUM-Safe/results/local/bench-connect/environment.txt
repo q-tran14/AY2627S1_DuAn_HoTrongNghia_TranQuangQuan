@@ -1,0 +1,16 @@
+date=2026-11-12T17:19:18.435801600+07:00[Asia/Saigon]
+java.version=25.0.4.1
+java.vendor=Oracle Corporation
+os=Windows 11 10.0 amd64
+available_processors=16
+child_xmx=4g
+timeout_seconds=300
+repeats=1
+shuffle_seed=20261112
+forwarded_options=
+input=C:\claude test\Midterm\SUM-Safe\datasets\connect_utility_spmf.txt
+input_sha256=6578200b2fcce654332d3b77d2b3763952094b8d6a4a3ae7723eab8b17f611b0
+transactions=67557
+total_utility=50999845
+memory=sampled peak of used heap (Runtime total-free) every sampleMs, see tools.PeakHeapSampler
+time=wall clock around the algorithm calls inside the child JVM; excludes JVM start-up and batch-file preparation

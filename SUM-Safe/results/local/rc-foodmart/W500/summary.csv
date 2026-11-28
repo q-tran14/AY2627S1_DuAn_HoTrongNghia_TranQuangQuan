@@ -1,0 +1,3 @@
+dataset,percent,min_utility,algorithm,ok_runs,runs,statuses,hui,median_total_ms,min_total_ms,max_total_ms,median_peak_heap_mb
+foodmart.txt,0.02,2403,sum-safe,1,1,OK,37811,1020.085,1020.085,1020.085,286.358
+foodmart.txt,0.02,2403,m-sum,1,1,OK,37811,193.694,193.694,193.694,15.063

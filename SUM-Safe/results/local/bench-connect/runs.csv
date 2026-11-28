@@ -1,0 +1,3 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+connect_utility_spmf.txt,67557,50999845,30,15299954,hui-list-ins,1,TIMEOUT,,,,,,,,
+connect_utility_spmf.txt,67557,50999845,30,15299954,sum-original,1,OK,0,0,e3b0c44298fc1c14,false,657.092,657.092,431.033,1

@@ -1,0 +1,16 @@
+date=2026-11-12T18:12:07.790893600+07:00[Asia/Saigon]
+java.version=25.0.4.1
+java.vendor=Oracle Corporation
+os=Windows 11 10.0 amd64
+available_processors=16
+child_xmx=4g
+timeout_seconds=300
+repeats=1
+shuffle_seed=20261112
+forwarded_options=maxR=1
+input=C:\claude test\Midterm\SUM-Safe\datasets\foodmart.txt
+input_sha256=0e77ec1b913f6ace0905dac16811bfe2c78e13c32d07647d316e593042d970e6
+transactions=4141
+total_utility=12011023
+memory=sampled peak of used heap (Runtime total-free) every sampleMs, see tools.PeakHeapSampler
+time=wall clock around the algorithm calls inside the child JVM; excludes JVM start-up and batch-file preparation

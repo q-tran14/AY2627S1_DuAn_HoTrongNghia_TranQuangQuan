@@ -37,14 +37,14 @@ Chạy dữ liệu mẫu:
 .\run.cmd run safe datasets/DB_Utility.txt results/local/safe-example.txt 30 10
 ```
 
-Thêm tham số cuối `false` vào lệnh run safe để tắt quyết định cắt nhánh bằng RU. Cả hai chế độ vẫn dùng cùng thứ tự, cấu trúc dữ liệu, lọc TWU, relevance và vẫn tính cận trên; đây là thí nghiệm tách tác động của quyết định cắt, chưa đo toàn bộ chi phí lưu/tính RU. Lệnh `run.cmd original-check` tiếp tục kiểm tra bản gốc và vẫn báo các sai khác đã biết.
+Lệnh one-shot có hai công tắc độc lập: RU pruning và relevance/RC. Ví dụ `run.cmd run safe input output 30 10 true false` giữ cắt RU nhưng tắt lọc item theo RC để tìm HUI trên toàn bộ item; `maxR` không còn giới hạn item. Với lệnh baseline, truyền `relevance=false`. Khi RU tắt, thuật toán vẫn tính remaining utility nhưng không dùng cận đó để cắt; đây là thí nghiệm tách quyết định cắt, chưa đo riêng chi phí lưu/tính RU. Lệnh `run.cmd original-check` tiếp tục kiểm tra bản gốc và vẫn báo các sai khác đã biết.
 
 ## File và thay đổi
 
 | File | Vai trò |
 |---|---|
 | src/algorithms/sum/AlgoSUMSafe.java | Mining kernel mới, map utility/remaining theo TID, BitSet, DFS |
-| src/experiments/RunSUMSafe.java | Chạy một cấu hình, in số HUI, join, node, nhánh cắt và thời gian từng pha |
+| src/experiments/RunSUMSafe.java | Chạy một cấu hình, in số HUI, join, node, nhánh cắt và thời gian từng pha; hỗ trợ bật/tắt RU pruning và RC |
 | src/experiments/CheckSUMSafe.java | Kiểm tra Java với oracle vét cạn, bật/tắt RU, dữ liệu ngẫu nhiên |
 | run.cmd | Build và chọn bản gốc, chính thức hoặc Safe |
 | src/experiments/StudyCLI.java | Demo đối chiếu gốc và Safe |

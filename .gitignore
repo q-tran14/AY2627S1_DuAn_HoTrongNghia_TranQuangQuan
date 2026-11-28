@@ -1,9 +1,22 @@
+# Used when the Git repository root is the Midterm folder.
+# SUM-Safe/.gitignore handles build output and raw run artefacts.
+
 **/*.class
 **/__pycache__/
 **/*.pyc
-/SUM-Safe/build/
-/SUM-Safe/results/local/
-/SUM-Safe/dist/
 /archive/
-
 /reference/
+
+# Claude / AI assistant context and settings
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+.mcp.json
+.claude.json
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

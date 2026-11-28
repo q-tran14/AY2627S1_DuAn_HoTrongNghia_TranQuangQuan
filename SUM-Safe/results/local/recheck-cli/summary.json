@@ -1,0 +1,130 @@
+[
+  {
+    "name": "help-0",
+    "exit": 0
+  },
+  {
+    "name": "help-1",
+    "exit": 0
+  },
+  {
+    "name": "help-2",
+    "exit": 0
+  },
+  {
+    "name": "help-3",
+    "exit": 0
+  },
+  {
+    "name": "demo-10",
+    "exit": 0
+  },
+  {
+    "name": "demo-8",
+    "exit": 0
+  },
+  {
+    "name": "incremental-demo",
+    "exit": 0
+  },
+  {
+    "name": "single-default",
+    "exit": 0
+  },
+  {
+    "name": "single-true",
+    "exit": 0
+  },
+  {
+    "name": "single-false",
+    "exit": 0
+  },
+  {
+    "name": "original-example",
+    "exit": 0
+  },
+  {
+    "name": "incremental-fixed-default",
+    "exit": 0
+  },
+  {
+    "name": "incremental-fixed-true",
+    "exit": 0
+  },
+  {
+    "name": "incremental-fixed-false",
+    "exit": 0
+  },
+  {
+    "name": "incremental-paper-default",
+    "exit": 0
+  },
+  {
+    "name": "incremental-paper-true",
+    "exit": 0
+  },
+  {
+    "name": "incremental-paper-false",
+    "exit": 0
+  },
+  {
+    "name": "invalid-0",
+    "exit": 2
+  },
+  {
+    "name": "invalid-1",
+    "exit": 2
+  },
+  {
+    "name": "invalid-2",
+    "exit": 2
+  },
+  {
+    "name": "invalid-3",
+    "exit": 2
+  },
+  {
+    "name": "invalid-4",
+    "exit": 2
+  },
+  {
+    "name": "invalid-5",
+    "exit": 2
+  },
+  {
+    "name": "invalid-6",
+    "exit": 2
+  },
+  {
+    "name": "invalid-7",
+    "exit": 2
+  },
+  {
+    "name": "invalid-8",
+    "exit": 2
+  },
+  {
+    "name": "invalid-9",
+    "exit": 2
+  },
+  {
+    "name": "invalid-10",
+    "exit": 2
+  },
+  {
+    "name": "invalid-11",
+    "exit": 2
+  },
+  {
+    "name": "invalid-12",
+    "exit": 2
+  },
+  {
+    "name": "invalid-13",
+    "exit": 2
+  },
+  {
+    "name": "original-check",
+    "exit": 1
+  }
+]

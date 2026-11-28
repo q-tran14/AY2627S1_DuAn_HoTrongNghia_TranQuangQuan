@@ -1,0 +1,3 @@
+dataset,percent,min_utility,algorithm,ok_runs,runs,statuses,hui,median_total_ms,min_total_ms,max_total_ms,median_peak_heap_mb
+chess_utility_spmf.txt,30,646998,sum-safe,1,1,OK,68,48057.377,48057.377,48057.377,342.557
+chess_utility_spmf.txt,30,646998,m-sum,1,1,OK,68,506.473,506.473,506.473,61.268

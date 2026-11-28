@@ -1,0 +1,13 @@
+dataset,algorithm,complete_runs,median_total_ms
+chess,sum-safe,3,556.525
+chess,im-hui,3,3412.486
+chess,eihi,3,14767.007
+mushroom,sum-safe,3,611.012
+mushroom,im-hui,3,2137.669
+mushroom,eihi,3,2213.017
+foodmart,sum-safe,3,3426.910
+foodmart,im-hui,3,382.353
+foodmart,eihi,3,493.416
+connect,sum-safe,3,2489.994
+connect,im-hui,3,19757.305
+connect,eihi,3,50075.794

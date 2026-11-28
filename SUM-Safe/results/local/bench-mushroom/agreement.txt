@@ -1,0 +1,23 @@
+Algorithms with comparable=true solve the same task (all itemsets with utility >= min_utility on
+the cumulative database); their canonical HUI sets (sorted items + utility) must be identical.
+comparable=false runs (sum-original, fhm-freq, fhmds*, SUM-Safe with paper policy or small maxR) are listed for information.
+
+percent=5: AGREE
+  efim: 88fdb6d2aa26f47f hui=175387
+  eihi: 88fdb6d2aa26f47f hui=175387
+  fhm: 88fdb6d2aa26f47f hui=175387
+  hui-list-ins: 88fdb6d2aa26f47f hui=175387
+  hui-miner: 88fdb6d2aa26f47f hui=175387
+  imefim: 88fdb6d2aa26f47f hui=175387
+  sum-safe: 88fdb6d2aa26f47f hui=175387
+  ulb-miner: 88fdb6d2aa26f47f hui=175387
+
+percent=10: AGREE
+  efim: 7c61a0227fffb6be hui=9594
+  eihi: 7c61a0227fffb6be hui=9594
+  fhm: 7c61a0227fffb6be hui=9594
+  hui-list-ins: 7c61a0227fffb6be hui=9594
+  hui-miner: 7c61a0227fffb6be hui=9594
+  imefim: 7c61a0227fffb6be hui=9594
+  sum-safe: 7c61a0227fffb6be hui=9594
+  ulb-miner: 7c61a0227fffb6be hui=9594

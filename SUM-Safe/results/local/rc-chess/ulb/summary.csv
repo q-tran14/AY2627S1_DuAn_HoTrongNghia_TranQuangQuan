@@ -1,0 +1,2 @@
+dataset,percent,min_utility,algorithm,ok_runs,runs,statuses,hui,median_total_ms,min_total_ms,max_total_ms,median_peak_heap_mb
+chess_utility_spmf.txt,30,646998,ulb-miner,1,1,OK,68,492.095,492.095,492.095,30.213

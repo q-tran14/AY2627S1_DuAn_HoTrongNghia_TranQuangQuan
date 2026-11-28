@@ -1,0 +1,2 @@
+dataset,transactions,total_utility,percent,min_utility,algorithm,repeat,status,exit_code,hui,digest,comparable,total_ms,update_ms,peak_heap_mb,batches
+mushroom_utility_spmf.txt,8124,3413720,10,341372,ulb-miner,1,OK,0,9594,7c61a0227fffb6be,true,755.658,755.658,55.963,1

@@ -1,0 +1,2 @@
+dataset,percent,min_utility,algorithm,ok_runs,runs,statuses,hui,median_total_ms,min_total_ms,max_total_ms,median_peak_heap_mb
+foodmart.txt,0.02,2403,ulb-miner,1,1,OK,124589,172.438,172.438,172.438,25.252

@@ -1,0 +1,13 @@
+W,algorithm,status,total_ms,hui,removed_vs_ulb,removed_pct,subset_of_ulb_same_utility,sum_safe_equals_msum
+1,m-sum,OK,96.725,8,124581,99.99,True,True
+1,sum-safe,OK,46.434,8,124581,99.99,True,True
+5,m-sum,OK,95.406,150,124439,99.88,True,True
+5,sum-safe,OK,54.084,150,124439,99.88,True,True
+20,m-sum,OK,100.218,415,124174,99.67,True,True
+20,sum-safe,OK,62.145,415,124174,99.67,True,True
+100,m-sum,OK,120.383,3133,121456,97.49,True,True
+100,sum-safe,OK,120.538,3133,121456,97.49,True,True
+500,m-sum,OK,193.694,37811,86778,69.65,True,True
+500,sum-safe,OK,1020.085,37811,86778,69.65,True,True
+2000,m-sum,OK,226.901,123982,607,0.49,True,True
+2000,sum-safe,OK,2834.250,123982,607,0.49,True,True
