@@ -7,7 +7,7 @@ import java.util.*;
 
 /** Oracle recomputes full prefixes; the miner reads only a new batch, then inputs are deleted. */
 public final class CheckIncrementalSUMSafe {
-    private static final Path ROOT = Path.of("results/local/incremental-checks");
+    private static Path ROOT;
     private static long snapshots;
     /** Number of IM-HUI snapshots compared with the oracle. */
     private static long imhuiSnapshots;
@@ -130,7 +130,7 @@ public final class CheckIncrementalSUMSafe {
     }
 
     public static void main(String[] args) throws Exception {
-        Files.createDirectories(ROOT);
+        ROOT = Files.createTempDirectory(Path.of("build"), "incremental-checks-");
         snapshots = 0;
         sequence(List.of(List.of("1 2 3:12:4 4 4"), List.of("1 2 3:6:2 2 2"),
                 List.of("1 2 3 4:16:2 2 2 10")), 10, 1);
@@ -170,5 +170,6 @@ public final class CheckIncrementalSUMSafe {
                 + "In-memory state within one Java process; mining projections are rebuilt each query.\n";
         Files.writeString(ROOT.resolve("report.txt"), report);
         System.out.print(report);
+        System.out.println("Working files: " + ROOT);
     }
 }

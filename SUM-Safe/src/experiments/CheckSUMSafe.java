@@ -7,7 +7,7 @@ import java.util.*;
 
 public class CheckSUMSafe {
     private static int cases;
-    private static final Path ROOT = Path.of("results/local/safe-checks");
+    private static Path ROOT;
     private static final AlgoSUMSafe REUSED = new AlgoSUMSafe();
 
     /** IM-HUI instance reused across cases (it has no recency window). */
@@ -60,7 +60,7 @@ public class CheckSUMSafe {
     }
 
     public static void main(String[] args) throws Exception {
-        Files.createDirectories(ROOT);
+        ROOT = Files.createTempDirectory(Path.of("build"), "safe-checks-");
         check(Files.readAllLines(Path.of("datasets/DB_Utility.txt")), 30, 10);
         check(List.of("1:10:10", "1:5:5"), 10, 10);
         check(List.of("1:10:10", "2:1:1", "2:1:1"), 10, 1);
@@ -109,5 +109,6 @@ public class CheckSUMSafe {
                 + "This section tests cold-start prefixes; retained-state updates are checked separately.\n";
         Files.writeString(ROOT.resolve("report.txt"), report);
         System.out.print(report);
+        System.out.println("Working files: " + ROOT);
     }
 }

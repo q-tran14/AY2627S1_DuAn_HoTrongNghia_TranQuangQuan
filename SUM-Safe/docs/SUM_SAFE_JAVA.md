@@ -82,8 +82,8 @@ Seed 20261021:
 - Mỗi ca chạy RU bật và tắt, so cả itemset và utility với oracle: tổng **5.536 lần chạy miner** khớp.
 - Tái sử dụng cùng một object qua các lần chạy để kiểm tra reset trạng thái.
 - 5 input sai bị từ chối.
-- Báo cáo: `results/local/safe-checks/report.txt`.
-- Bộ incremental bổ sung ngày 23/10: 7.036 snapshot ở fixed/paper, RU bật/tắt, từ 500 chuỗi ngẫu nhiên và 4 chuỗi cố định; khớp oracle/cold-start. Kết quả chi tiết tại `results/local/incremental-checks/report.txt`. Lệnh run.cmd check hiện chạy cả hai bộ.
+- `run.cmd check` tạo thư mục tạm riêng dưới `build/` cho mỗi checker để không ghi đè output cũ đang mở; đường dẫn và báo cáo được in ra terminal.
+- Bộ incremental bổ sung ngày 23/10: 7.036 snapshot ở fixed/paper, RU bật/tắt, từ 500 chuỗi ngẫu nhiên và 4 chuỗi cố định; khớp oracle/cold-start. Lệnh run.cmd check hiện chạy cả hai bộ.
 
 ## Pilot: kiểm tra tác động cắt nhánh trên dữ liệu thu gọn
 
