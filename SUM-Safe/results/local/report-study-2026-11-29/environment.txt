@@ -1,0 +1,11 @@
+date=2026-11-29T10:37:11.969901200+07:00[Asia/Bangkok]
+java=25.0.4.1 Eclipse Adoptium
+os=Windows 11 10.0
+processors=20
+parts=[incremental] repeats=3 timeout_s=60 xmx=4g updates=5
+variants={default=[sum-safe], bfs=[sum-safe, search=bfs], order-id=[sum-safe, order=id], order-utility=[sum-safe, order=utility], no-twu=[sum-safe, twu=false], no-ru=[sum-safe, pruning=false], no-pruning=[sum-safe, twu=false, pruning=false], map-id=[sum-safe-map]}
+incremental_algorithms=[sum-safe, im-hui, eihi] (SUM-Safe with unbounded maxR: plain HUI task)
+dataset chess: chess_utility_spmf.txt thresholds=[500000, 600000, 700000] incremental_min_util=600000
+dataset mushroom: mushroom_utility_spmf.txt thresholds=[350000, 400000, 500000] incremental_min_util=400000
+dataset foodmart: foodmart.txt thresholds=[1202, 2403, 6006] incremental_min_util=2403
+dataset connect: connect_utility_spmf.txt thresholds=[16000000, 17000000, 18000000] incremental_min_util=18000000

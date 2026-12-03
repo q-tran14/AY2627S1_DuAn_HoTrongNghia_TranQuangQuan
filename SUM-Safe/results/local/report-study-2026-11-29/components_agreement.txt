@@ -1,0 +1,13 @@
+All successful runs of one dataset/threshold must return the same HUI set (SHA-256 digest).
+AGREE  chess minUtil=500000 {bfs=[461403107ca209b6], default=[461403107ca209b6], no-twu=[461403107ca209b6], order-utility=[461403107ca209b6]}
+AGREE  chess minUtil=600000 {bfs=[a41d14856b693b88], default=[a41d14856b693b88], no-twu=[a41d14856b693b88], order-id=[a41d14856b693b88], order-utility=[a41d14856b693b88]}
+AGREE  chess minUtil=700000 {bfs=[e3b0c44298fc1c14], default=[e3b0c44298fc1c14], map-id=[e3b0c44298fc1c14], no-twu=[e3b0c44298fc1c14], order-id=[e3b0c44298fc1c14], order-utility=[e3b0c44298fc1c14]}
+AGREE  connect minUtil=16000000 {bfs=[38fae7d0c5b2b534], default=[38fae7d0c5b2b534], no-twu=[38fae7d0c5b2b534]}
+AGREE  connect minUtil=17000000 {bfs=[e3b0c44298fc1c14], default=[e3b0c44298fc1c14], no-twu=[e3b0c44298fc1c14]}
+AGREE  connect minUtil=18000000 {bfs=[e3b0c44298fc1c14], default=[e3b0c44298fc1c14], no-twu=[e3b0c44298fc1c14]}
+AGREE  foodmart minUtil=1202 {bfs=[c14d0fb66950c4e6], default=[c14d0fb66950c4e6], map-id=[c14d0fb66950c4e6], no-pruning=[c14d0fb66950c4e6], no-ru=[c14d0fb66950c4e6], no-twu=[c14d0fb66950c4e6], order-id=[c14d0fb66950c4e6], order-utility=[c14d0fb66950c4e6]}
+AGREE  foodmart minUtil=2403 {bfs=[3d718395b5a90867], default=[3d718395b5a90867], map-id=[3d718395b5a90867], no-pruning=[3d718395b5a90867], no-ru=[3d718395b5a90867], no-twu=[3d718395b5a90867], order-id=[3d718395b5a90867], order-utility=[3d718395b5a90867]}
+AGREE  foodmart minUtil=6006 {bfs=[60887b4fce955ee6], default=[60887b4fce955ee6], map-id=[60887b4fce955ee6], no-pruning=[60887b4fce955ee6], no-ru=[60887b4fce955ee6], no-twu=[60887b4fce955ee6], order-id=[60887b4fce955ee6], order-utility=[60887b4fce955ee6]}
+AGREE  mushroom minUtil=350000 {bfs=[acea173d502695a5], default=[acea173d502695a5], map-id=[acea173d502695a5], no-twu=[acea173d502695a5], order-id=[acea173d502695a5], order-utility=[acea173d502695a5]}
+AGREE  mushroom minUtil=400000 {bfs=[a9e29b0ee8e7aaf4], default=[a9e29b0ee8e7aaf4], map-id=[a9e29b0ee8e7aaf4], no-twu=[a9e29b0ee8e7aaf4], order-id=[a9e29b0ee8e7aaf4], order-utility=[a9e29b0ee8e7aaf4]}
+AGREE  mushroom minUtil=500000 {bfs=[5b0fdc1a9198bae2], default=[5b0fdc1a9198bae2], map-id=[5b0fdc1a9198bae2], no-twu=[5b0fdc1a9198bae2], order-id=[5b0fdc1a9198bae2], order-utility=[5b0fdc1a9198bae2]}
