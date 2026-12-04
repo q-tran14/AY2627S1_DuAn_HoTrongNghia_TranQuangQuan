@@ -1,0 +1,8 @@
+date=2026-12-04T19:12:46.845751100+07:00[Asia/Bangkok]
+java=25.0.4.1 Eclipse Adoptium
+os=Windows 11 10.0
+processors=20
+parts=[components, incremental] repeats=12 timeout_s=120 xmx=4g updates=5
+variants={default=[sum-safe], bfs=[sum-safe, search=bfs], order-id=[sum-safe, order=id], order-utility=[sum-safe, order=utility], no-twu=[sum-safe, twu=false], no-ru=[sum-safe, pruning=false], no-pruning=[sum-safe, twu=false, pruning=false], map-id=[sum-safe-map]}
+incremental_algorithms=[sum-safe, im-hui, eihi] (SUM-Safe with unbounded maxR: plain HUI task)
+dataset chess: chess_utility_spmf.txt thresholds=[500000, 600000, 700000] incremental_min_util=600000

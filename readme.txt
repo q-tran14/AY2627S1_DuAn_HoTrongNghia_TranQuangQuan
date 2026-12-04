@@ -22,7 +22,7 @@ set "SUM_JDK=C:\duong\dan\toi\jdk-25"
 
 ## Cách chạy
 
-Mở CMD trong thư mục `SUM-Safe`, rồi chạy `run.cmd` **không kèm tham số** để mở menu. Chọn số, nhập tham số; nhấn Enter để giữ giá trị mặc định. Trong PowerShell, gõ `.\run.cmd`.
+Mở CMD tại thư mục gốc của dự án (nơi có `run.cmd`), rồi chạy `run.cmd` **không kèm tham số** để mở menu. Chọn số, nhập tham số; nhấn Enter để giữ giá trị mặc định. Trong PowerShell, gõ `.\run.cmd`.
 
 | Mục | Lệnh | Làm gì |
 |---|---|---|
@@ -41,7 +41,7 @@ Mở CMD trong thư mục `SUM-Safe`, rồi chạy `run.cmd` **không kèm tham 
 Ví dụ:
 
 ```bat
-run.cmd run safe datasets/DB_Utility.txt results/local/out.txt 30 10 true true
+run.cmd run safe datasets/DB_Utility.txt results/local/out.txt 30 10
 run.cmd baseline efim datasets/foodmart.txt results/local/efim 2403
 ```
 
@@ -55,10 +55,7 @@ run.cmd baseline efim datasets/foodmart.txt results/local/efim 2403
 | `search=dfs\|bfs` | Cách duyệt |
 | `twu=false` | Tắt lọc TWU |
 | `pruning=false` | Tắt cắt nhánh RU |
-| `relevance=false` | Tắt lọc item theo maxR/RC; kết quả là HUI trên toàn bộ item |
 | `batches=N` | Chia dữ liệu thành N đợt |
-
-Với lệnh một file, hai cờ cuối lần lượt là RU pruning và RC: `run.cmd run safe input output minUtility maxR true false` giữ RU và tắt RC. Với `baseline`, dùng `relevance=false` để làm tương tự. Khi tắt RC, `maxR` không còn giới hạn item được xét và output có thể khác chế độ RC bật.
 
 **Dữ liệu vào** theo định dạng SPMF, mỗi dòng một giao dịch: `item1 item2 ...:tổngUtility:util1 util2 ...`
 
@@ -97,7 +94,7 @@ Mỗi lần chạy dùng một JVM riêng và có deadline. Điểm vượt dead
 ## Cấu trúc thư mục
 
 ```text
-SUM-Safe/
+./                 Thư mục gốc của dự án
   run.cmd          Điểm chạy chung (biên dịch + chạy)
   src/algorithms/  Thuật toán (server): SUM-Safe, m-SUM, IM-HUI
   src/experiments/ Thực nghiệm (client)

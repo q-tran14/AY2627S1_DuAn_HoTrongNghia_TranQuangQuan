@@ -1,11 +1,29 @@
-# Used when the Git repository root is the Midterm folder.
-# SUM-Safe/.gitignore handles build output and raw run artefacts.
+# ---------------------------------------------------------------
+# SUM-Safe: what is NOT pushed to Git
+# Pushed: src/, vendor/, datasets/, docs/, evidence/, scripts/,
+#         README.md, readme.txt, run.cmd, sources.txt, LICENSE,
+#         and the summarised results (CSV, PNG, agreement/environment).
+# ---------------------------------------------------------------
 
-**/*.class
-**/__pycache__/
-**/*.pyc
+# Build output: run.cmd recompiles everything from sources.txt
+build/
+dist/
+*.class
+
+# Local reference material and archived versions
 /archive/
 /reference/
+
+# Raw run artefacts in results/local: kept only on the machine that ran them
+#   logs/  console output of every child JVM (some are > 30 MB)
+#   work/  HUI output files of each run (can be very large)
+#   data/  temporary copies of input files (e.g. accidents_36400.txt)
+results/local/**/logs/
+results/local/**/work/
+results/local/**/data/
+results/local/**/*.log
+# Interrupted 120 s run, superseded by results/local/paper-30s
+results/local/paper/
 
 # Claude / AI assistant context and settings
 .claude/
@@ -14,9 +32,17 @@ CLAUDE.local.md
 .mcp.json
 .claude.json
 
-# IDE and OS files
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE and editor files
 .vscode/
 .idea/
+*.iml
+*.swp
+
+# OS files
 .DS_Store
 Thumbs.db
 desktop.ini
